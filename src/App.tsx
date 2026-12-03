@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
 
 export default function App(): ReactNode {
-    return <div>123</div>
+    return <div>{window.API_URL}</div>
 }
