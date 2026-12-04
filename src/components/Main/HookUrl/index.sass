@@ -1,0 +1,48 @@
+// Colors come from the custom properties defined on .main
+.main-hook-url
+    display: flex
+    align-items: center
+    gap: 12px
+    padding: 8px 8px 8px 16px
+    border-bottom: 1px solid var(--main-border)
+    transition: background-color .15s
+
+    &:hover
+        background: var(--main-subtle)
+
+    &__url
+        flex: 1
+        min-width: 0
+        font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace
+        font-size: 13px
+        overflow-wrap: anywhere
+
+    &__remove
+        flex: none
+        display: inline-flex
+        align-items: center
+        justify-content: center
+        width: 28px
+        height: 28px
+        padding: 0
+        border: none
+        border-radius: 6px
+        background: transparent
+        color: var(--main-muted)
+        font: inherit
+        font-size: 12px
+        font-weight: 600
+        cursor: pointer
+        transition: background-color .15s, color .15s
+
+        &:hover
+            background: var(--main-danger-subtle)
+            color: var(--main-danger)
+
+        &:focus-visible
+            outline: 2px solid var(--main-accent)
+            outline-offset: 2px
+
+        &:disabled
+            opacity: .5
+            pointer-events: none

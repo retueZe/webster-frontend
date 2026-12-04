@@ -1,0 +1,107 @@
+@mixin button
+    display: inline-flex
+    align-items: center
+    justify-content: center
+    height: 34px
+    padding: 0 14px
+    border: 1px solid transparent
+    border-radius: 6px
+    font: inherit
+    font-weight: 500
+    white-space: nowrap
+    cursor: pointer
+    user-select: none
+    transition: background-color .15s, border-color .15s, color .15s
+
+    &:focus-visible
+        outline: 2px solid var(--main-accent)
+        outline-offset: 2px
+
+    &:disabled
+        opacity: .5
+        pointer-events: none
+
+.main
+    --main-text: #1f2328
+    --main-muted: #656d76
+    --main-border: #d0d7de
+    --main-surface: #ffffff
+    --main-subtle: #f6f8fa
+    --main-hover: #eaeef2
+    --main-accent: #2563eb
+    --main-accent-hover: #1d4ed8
+    --main-accent-ring: rgb(37 99 235 / .2)
+    --main-danger: #cf222e
+    --main-danger-subtle: #ffebe9
+
+    box-sizing: border-box
+    display: flex
+    flex-direction: column
+    gap: 16px
+    max-width: 640px
+    margin: 48px auto
+    padding: 0 16px
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif
+    font-size: 14px
+    line-height: 1.5
+    color: var(--main-text)
+
+    *, *::before, *::after
+        box-sizing: inherit
+
+    &__broadcast
+        @include button
+        align-self: flex-start
+        background: var(--main-accent)
+        color: #ffffff
+
+        &:hover
+            background: var(--main-accent-hover)
+
+        &:active
+            transform: translateY(1px)
+
+    &__hooks
+        overflow: hidden
+        border: 1px solid var(--main-border)
+        border-radius: 8px
+        background: var(--main-surface)
+
+    &__hook-list
+        display: flex
+        flex-direction: column
+
+    &__add
+        display: flex
+        gap: 8px
+        padding: 12px
+        background: var(--main-subtle)
+
+    &__add-input
+        flex: 1
+        min-width: 0
+        height: 34px
+        padding: 0 10px
+        border: 1px solid var(--main-border)
+        border-radius: 6px
+        background: var(--main-surface)
+        color: inherit
+        font: inherit
+        transition: border-color .15s, box-shadow .15s
+
+        &::placeholder
+            color: var(--main-muted)
+
+        &:focus
+            outline: none
+            border-color: var(--main-accent)
+            box-shadow: 0 0 0 3px var(--main-accent-ring)
+
+    &__add-button
+        @include button
+        border-color: var(--main-border)
+        background: var(--main-surface)
+        color: var(--main-text)
+
+        &:hover
+            background: var(--main-hover)

@@ -10,12 +10,6 @@ export const meSlice = createSlice({
         set: (state, {payload}: PayloadAction<Me>) => {
             state.value = payload
         },
-        addHookUrl: (state, {payload}: PayloadAction<string>) => {
-            state.value?.hookUrls.push(payload)
-        },
-        removeHookUrl: (state, {payload}: PayloadAction<number>) => {
-            state.value?.hookUrls.splice(payload, 1)
-        },
     },
     selectors: {
         select: state => state.value,

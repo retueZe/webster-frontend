@@ -1,6 +1,6 @@
-import { broadcastMe, getMe } from '@/api'
+import { broadcastMe, getMe, putMe } from '@/api'
 import { meSlice } from '@/slices'
-import { useCallback, useEffect, useMemo, useRef, type FC } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type FC } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import './index.sass'
 import { HookUrl } from './HookUrl'
@@ -20,7 +20,7 @@ export const Main: FC = () => {
             } else {
                 console.error(result.error)
             }
-        })
+        }).catch(console.error)
         return () => {
             ctl.abort()
         }
@@ -30,32 +30,57 @@ export const Main: FC = () => {
         broadcastMe().then(result => {
             if (result.success) return
             console.error(result.error)
-        })
+        }).catch(console.error)
     }, [])
 
-    const handleAddButtonClick = useCallback(() => {
-        const input = addHookUrlInputRef.current
-        if (!input) return
-        dispatch(meSlice.actions.addHookUrl(input.value))
+    const [isSaving, setIsSaving] = useState(false)
+
+    const handleSave = useCallback(async (hookUrls: string[]): Promise<boolean> => {
+        setIsSaving(true)
+        try {
+            const result = await putMe({hookUrls})
+            if (!result.success) {
+                console.error(result.error)
+                return false
+            }
+            dispatch(meSlice.actions.set(result.data))
+            return true
+        } catch (error) {
+            console.error(error)
+            return false
+        } finally {
+            setIsSaving(false)
+        }
     }, [dispatch])
 
+    const handleAddButtonClick = useCallback(async () => {
+        const input = addHookUrlInputRef.current
+        if (!input || !me) return
+        const url = input.value.trim()
+        if (!url) return
+        if (await handleSave([...me.hookUrls, url])) {
+            input.value = ''
+        }
+    }, [me, handleSave])
+
     const handleRemove = useCallback((index: number) => {
-        dispatch(meSlice.actions.removeHookUrl(index))
-    }, [dispatch])
+        if (!me) return
+        handleSave(me.hookUrls.filter((_, i) => i !== index))
+    }, [me, handleSave])
 
     const hookUrls = useMemo(() => me?.hookUrls ?? [], [me?.hookUrls])
 
     return (
         <div className='main'>
-            <div onClick={handleBroadcastButtonClick}>Broadcast</div>
-            <div>
-                <div>
+            <button type='button' className='main__broadcast' onClick={handleBroadcastButtonClick}>Broadcast</button>
+            <div className='main__hooks'>
+                <div className='main__hook-list'>
                     {hookUrls.map((url, i) => (
-                        <HookUrl key={i} index={i} url={url} onRemove={handleRemove} />
+                        <HookUrl key={i} index={i} url={url} isDisabled={isSaving} onRemove={handleRemove} />
                     ))}
-                    <div>
-                        <input ref={addHookUrlInputRef} placeholder='Enter a URL...'/>
-                        <div onClick={handleAddButtonClick}>Add</div>
+                    <div className='main__add'>
+                        <input ref={addHookUrlInputRef} className='main__add-input' placeholder='Enter a URL...'/>
+                        <button type='button' className='main__add-button' disabled={isSaving || !me} onClick={handleAddButtonClick}>Add</button>
                     </div>
                 </div>
             </div>

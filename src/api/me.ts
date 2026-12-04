@@ -5,7 +5,7 @@ export async function getMe(signal?: AbortSignal): Promise<ApiResult<Me>> {
     const response = await fetch(`${window.API_URL}/me`, {signal})
     return await response.json()
 }
-export async function putMe(me: Me, signal?: AbortSignal): Promise<ApiResult<void>> {
+export async function putMe(me: Me, signal?: AbortSignal): Promise<ApiResult<Me>> {
     const response = await fetch(`${window.API_URL}/me`, {
         method: 'PUT',
         body: JSON.stringify({hookUrls: me.hookUrls}),
@@ -13,7 +13,7 @@ export async function putMe(me: Me, signal?: AbortSignal): Promise<ApiResult<voi
     })
     return await response.json()
 }
-export async function broadcastMe(signal?: AbortSignal): Promise<ApiResult<void>> {
+export async function broadcastMe(signal?: AbortSignal): Promise<ApiResult<null>> {
     const response = await fetch(`${window.API_URL}/me:broadcast`, {
         method: 'POST',
         signal,
