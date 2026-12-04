@@ -1,5 +1,13 @@
-import type { ReactNode } from 'react'
+import { useMemo, type ReactNode } from 'react'
+import { Provider } from 'react-redux'
+import { createStore } from './store'
 
 export default function App(): ReactNode {
-    return <div>{window.API_URL}</div>
+    const store = useMemo(() => createStore(), [])
+
+    return (
+        <Provider store={store}>
+            <div>123</div>
+        </Provider>
+    )
 }

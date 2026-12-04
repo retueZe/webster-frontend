@@ -7,6 +7,7 @@ export default defineConfig({
     },
     resolve: {
         alias: {
+            '@': '/src',
             'react': 'https://esm.sh/react@19.1.1',
             'react-dom': 'https://esm.sh/react-dom@19.1.1',
         },
