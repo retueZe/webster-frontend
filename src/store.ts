@@ -1,7 +1,9 @@
-import { combineSlices, configureStore, type Store } from '@reduxjs/toolkit'
+import { combineSlices, configureStore } from '@reduxjs/toolkit'
 import { meSlice } from './slices/me'
 
-export function createStore(): Store {
+export type Store = ReturnType<typeof createStore>
+
+export function createStore() {
     const reducer = combineSlices(meSlice)
     return configureStore({reducer})
 }

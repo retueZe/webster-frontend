@@ -1,57 +1,42 @@
-import { broadcastMe, getMe, putMe } from '@/api'
+import { useBroadcastMe, useGetMe, usePutMe } from '@/api'
 import { meSlice } from '@/slices'
 import { useCallback, useEffect, useMemo, useRef, useState, type FC } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+import { useSelector } from 'react-redux'
 import './index.sass'
 import { HookUrl } from './HookUrl'
 
 export const Main: FC = () => {
     const me = useSelector(meSlice.selectors.select)
-    const dispatch = useDispatch()
 
     const addHookUrlInputRef = useRef<HTMLInputElement>(null)
+
+    const onGetMe = useGetMe()
+    const onPutMe = usePutMe()
+    const onBroadcastMe = useBroadcastMe()
 
     useEffect(() => {
         if (me) return
         const ctl = new AbortController()
-        getMe(ctl.signal).then(result => {
-            if (result.success) {
-                dispatch(meSlice.actions.set(result.data))
-            } else {
-                console.error(result.error)
-            }
-        }).catch(console.error)
+        onGetMe({signal: ctl.signal})
         return () => {
             ctl.abort()
         }
-    }, [dispatch, me])
+    }, [me, onGetMe])
 
     const handleBroadcastButtonClick = useCallback(() => {
-        broadcastMe().then(result => {
-            if (result.success) return
-            console.error(result.error)
-        }).catch(console.error)
-    }, [])
+        onBroadcastMe()
+    }, [onBroadcastMe])
 
     const [isSaving, setIsSaving] = useState(false)
 
     const handleSave = useCallback(async (hookUrls: string[]): Promise<boolean> => {
         setIsSaving(true)
         try {
-            const result = await putMe({hookUrls})
-            if (!result.success) {
-                console.error(result.error)
-                return false
-            }
-            dispatch(meSlice.actions.set(result.data))
-            return true
-        } catch (error) {
-            console.error(error)
-            return false
+            return await onPutMe({body: {hookUrls}})
         } finally {
             setIsSaving(false)
         }
-    }, [dispatch])
+    }, [onPutMe])
 
     const handleAddButtonClick = useCallback(async () => {
         const input = addHookUrlInputRef.current

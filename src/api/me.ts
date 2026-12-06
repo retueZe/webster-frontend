@@ -1,22 +1,13 @@
 import type { Me } from '@/domain'
-import type { ApiResult } from '@/kernel'
+import { meSlice } from '@/slices'
+import { useApiCallback } from './hooks'
 
-export async function getMe(signal?: AbortSignal): Promise<ApiResult<Me>> {
-    const response = await fetch(`${window.API_URL}/me`, {signal})
-    return await response.json()
+export function useGetMe() {
+    return useApiCallback('GET', '/me', meSlice.actions.set)
 }
-export async function putMe(me: Me, signal?: AbortSignal): Promise<ApiResult<Me>> {
-    const response = await fetch(`${window.API_URL}/me`, {
-        method: 'PUT',
-        body: JSON.stringify({hookUrls: me.hookUrls}),
-        signal,
-    })
-    return await response.json()
+export function usePutMe() {
+    return useApiCallback<Me, Me>('PUT', '/me', meSlice.actions.set)
 }
-export async function broadcastMe(signal?: AbortSignal): Promise<ApiResult<null>> {
-    const response = await fetch(`${window.API_URL}/me:broadcast`, {
-        method: 'POST',
-        signal,
-    })
-    return await response.json()
+export function useBroadcastMe() {
+    return useApiCallback('POST', '/me:broadcast')
 }
